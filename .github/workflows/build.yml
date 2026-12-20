@@ -8,9 +8,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Ambil header AML
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          REPO="RusJJ/AndroidModLoader"
-          git clone --depth 1 "https://github.com" /tmp/aml
+          gh repo clone RusJJ/AndroidModLoader /tmp/aml -- --depth 1
           cp -r /tmp/aml/mod ./mod
       - name: Build armeabi-v7a
         run: |
